@@ -14,6 +14,7 @@ static const char *TAG = "wifi_scan";
 // 20 suele ser mas que suficiente en calle; si haceis pruebas en zonas muy
 // densas (ej. universidad) podeis subirlo.
 #define WIFI_SCAN_MAX_AP_RECORDS 20
+#define WIFI_SCAN_DEBUG_LIST 1
 
 esp_err_t wifi_scan_init(void)
 {
@@ -85,6 +86,14 @@ esp_err_t wifi_scan_perform(wifi_scan_result_t *result)
     wifi_ap_record_t ap_records[WIFI_SCAN_MAX_AP_RECORDS];
     uint16_t ap_count = ap_num;
     err = esp_wifi_scan_get_ap_records(&ap_count, ap_records);
+    #if WIFI_SCAN_DEBUG_LIST
+    for (int i = 0; i < ap_count; i++) {
+        ESP_LOGI(TAG, "AP '%s' ch=%u rssi=%d auth=%d",
+                 (char *)ap_records[i].ssid, ap_records[i].primary,
+                 ap_records[i].rssi, ap_records[i].authmode);
+    }
+#endif
+    
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "Fallo al leer los registros de APs: %s", esp_err_to_name(err));
         return err;

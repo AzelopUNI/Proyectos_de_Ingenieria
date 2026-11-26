@@ -8,15 +8,15 @@
 
 // WiFi al que se conecta la placa SOLO para subir datos (p.ej. hotspot del movil).
 // El ESP32-S3 solo soporta 2.4 GHz: en iPhone activa "Maximizar compatibilidad".
-#define SENTILO_WIFI_SSID      "RedmiNote145G"
-#define SENTILO_WIFI_PASSWORD  "cositassi"
+#define SENTILO_WIFI_SSID      "UriMovil"
+#define SENTILO_WIFI_PASSWORD  "123456789"
 
 // URL base de la API de Sentilo, SIN barra final. Puerto habitual: 8081
 #define SENTILO_API_URL        "http://147.83.83.21:8081"
-#define SENTILO_USE_HTTPS      1      // 1 si SENTILO_API_URL empieza por https://
+#define SENTILO_USE_HTTPS      0      // 1 si SENTILO_API_URL empieza por https://
 
 // Identificador del provider y su token (cabecera IDENTITY_KEY)
-#define SENTILO_PROVIDER       "grup_6-103@ProyectoUltron"
+#define SENTILO_PROVIDER       "grup_6-103%40ProyectoUltron"
 #define SENTILO_TOKEN          "5b4acea3c3a90215a6edcff4f8740f617875c8a19a4b68cbe348f62b42c42f24"
 
 // Prefijo de los IDs de sensor (deben ser unicos dentro del provider).
@@ -40,7 +40,7 @@
 #define SENTILO_BODY_BUF_SIZE          16384    // bytes del cuerpo JSON de cada peticion
 
 #define SENTILO_WIFI_TIMEOUT_MS        15000
-#define SENTILO_WIFI_MAX_RETRIES       2
+#define SENTILO_WIFI_MAX_RETRIES       4
 #define SENTILO_HTTP_TIMEOUT_MS        10000
 #define SENTILO_TASK_STACK_SIZE        10240    // el cliente HTTP(S) necesita bastante pila
 
